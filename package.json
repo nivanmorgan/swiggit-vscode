@@ -1,0 +1,169 @@
+{
+  "name": "swiggit",
+  "displayName": "Swiggit - Multi-Org Git Manager",
+  "description": "Manage Git operations across multiple organizations with per-project SSH keys and identity management",
+  "version": "1.0.0",
+  "publisher": "purfectlabs",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "multi-org",
+    "identity",
+    "ssh",
+    "github"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "swiggit.init",
+        "title": "Swiggit: Initialize Config",
+        "icon": "$(file-add)"
+      },
+      {
+        "command": "swiggit.showIdentity",
+        "title": "Swiggit: Show Identity",
+        "icon": "$(person)"
+      },
+      {
+        "command": "swiggit.editConfig",
+        "title": "Swiggit: Edit Config",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "swiggit.status",
+        "title": "Swiggit: Git Status",
+        "icon": "$(git-commit)"
+      },
+      {
+        "command": "swiggit.add",
+        "title": "Swiggit: Stage All Changes",
+        "icon": "$(add)"
+      },
+      {
+        "command": "swiggit.commit",
+        "title": "Swiggit: Commit",
+        "icon": "$(check)"
+      },
+      {
+        "command": "swiggit.push",
+        "title": "Swiggit: Push",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "swiggit.pull",
+        "title": "Swiggit: Pull",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "swiggit.createRepo",
+        "title": "Swiggit: Create GitHub Repository",
+        "icon": "$(repo-create)"
+      },
+      {
+        "command": "swiggit.quickCommit",
+        "title": "Swiggit: Quick Commit & Push",
+        "icon": "$(rocket)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "swiggit.init"
+        },
+        {
+          "command": "swiggit.showIdentity"
+        },
+        {
+          "command": "swiggit.editConfig"
+        },
+        {
+          "command": "swiggit.status"
+        },
+        {
+          "command": "swiggit.add"
+        },
+        {
+          "command": "swiggit.commit"
+        },
+        {
+          "command": "swiggit.push"
+        },
+        {
+          "command": "swiggit.pull"
+        },
+        {
+          "command": "swiggit.createRepo"
+        },
+        {
+          "command": "swiggit.quickCommit"
+        }
+      ],
+      "scm/title": [
+        {
+          "command": "swiggit.showIdentity",
+          "group": "navigation",
+          "when": "scmProvider == git"
+        },
+        {
+          "command": "swiggit.quickCommit",
+          "group": "navigation",
+          "when": "scmProvider == git"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Swiggit",
+      "properties": {
+        "swiggit.autoShowIdentity": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically show identity in status bar"
+        },
+        "swiggit.confirmPush": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask for confirmation before pushing"
+        },
+        "swiggit.defaultOrganization": {
+          "type": "string",
+          "default": "personal",
+          "description": "Default organization to use"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "@vscode/vsce": "^2.22.0",
+    "eslint": "^8.56.0",
+    "sharp": "^0.34.5",
+    "typescript": "^5.3.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/purfect-labs/swiggit-vscode"
+  },
+  "license": "MIT"
+}

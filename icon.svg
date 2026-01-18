@@ -1,0 +1,40 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="256" fill="#2ECC71"/>
+  
+  <!-- Four-leaf clover -->
+  <g transform="translate(256, 256)">
+    <!-- Top leaf -->
+    <ellipse cx="0" cy="-60" rx="45" ry="60" fill="#FFFFFF" opacity="0.95"/>
+    <ellipse cx="0" cy="-55" rx="35" ry="50" fill="#27AE60"/>
+    
+    <!-- Right leaf -->
+    <ellipse cx="60" cy="0" rx="60" ry="45" fill="#FFFFFF" opacity="0.95"/>
+    <ellipse cx="55" cy="0" rx="50" ry="35" fill="#27AE60"/>
+    
+    <!-- Bottom leaf -->
+    <ellipse cx="0" cy="60" rx="45" ry="60" fill="#FFFFFF" opacity="0.95"/>
+    <ellipse cx="0" cy="55" rx="35" ry="50" fill="#27AE60"/>
+    
+    <!-- Left leaf -->
+    <ellipse cx="-60" cy="0" rx="60" ry="45" fill="#FFFFFF" opacity="0.95"/>
+    <ellipse cx="-55" cy="0" rx="50" ry="35" fill="#27AE60"/>
+    
+    <!-- Center circle -->
+    <circle cx="0" cy="0" r="28" fill="#FFFFFF" opacity="0.95"/>
+    <circle cx="0" cy="0" r="22" fill="#27AE60"/>
+    
+    <!-- Stem -->
+    <rect x="-8" y="35" width="16" height="80" rx="8" fill="#27AE60"/>
+    <rect x="-6" y="37" width="12" height="76" rx="6" fill="#229954"/>
+  </g>
+  
+  <!-- Git branch symbol overlay (subtle) -->
+  <g transform="translate(256, 380)" opacity="0.3">
+    <circle cx="0" cy="0" r="12" fill="#FFFFFF"/>
+    <circle cx="40" cy="-30" r="12" fill="#FFFFFF"/>
+    <circle cx="-40" cy="-30" r="12" fill="#FFFFFF"/>
+    <path d="M 0,0 L 0,-15 M 0,-15 L 40,-30 M 0,-15 L -40,-30" 
+          stroke="#FFFFFF" stroke-width="4" fill="none"/>
+  </g>
+</svg>
